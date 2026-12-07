@@ -109,6 +109,7 @@ set +e
 awk -v auto_note="$AUTO_NOTE" '
 function is_ignored_doc(p) {
   if (p ~ /^ctx\// || p ~ /^docs\// || p ~ /^\.agents?\// || p ~ /^\.claude\// || p ~ /^\.gemini\//) return 1
+  if (p ~ /(^|\/)floor-guard\.(sh|mjs|js)$/) return 1
   if (p ~ /\.(md|mdx|txt|json|lock|lockb|sum|map|ya?ml|toml|svg|png|jpg|jpeg|gif|webp|ico|woff2?|ttf|pdf|min\.js)$/) return 1
   return 0
 }
